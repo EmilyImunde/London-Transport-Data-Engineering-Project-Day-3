@@ -26,9 +26,22 @@ def create_spark_session():
     spark = (
         SparkSession.builder
         .appName("LondonTransportCloudDataLakeProject")
+        .config(
+            "spark.jars.packages",
+            "org.apache.hadoop:hadoop-aws:3.3.4,"
+            "com.amazonaws:aws-java-sdk-bundle:1.12.262,"
+            "com.databricks:spark-xml_2.12:0.18.0"
+        )
+        .config("spark.hadoop.fs.s3a.impl", "org.apache.hadoop.fs.s3a.S3AFileSystem")
+        .config(
+            "spark.hadoop.fs.s3a.aws.credentials.provider",
+            "com.amazonaws.auth.DefaultAWSCredentialsProviderChain"
+        )
         .getOrCreate()
     )
     return spark
+
+
 
 
 def load_dataframes(spark):
@@ -593,4 +606,3 @@ def main():
 
 if __name__ == "__main__":
     main()  
-    
